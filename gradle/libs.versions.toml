@@ -6,6 +6,7 @@ recyclerView = "1.4.0"
 legacySupportV4 = "1.0.0"
 coreKtx = "1.16.0"
 agp = "8.9.1"
+kotlinGradlePlugin = "2.2.0"
 hilt = "2.55"
 androidxPreference = "1.2.1"
 
@@ -16,6 +17,7 @@ androidx-legacy-support-v4 = { group = "androidx.legacy", name = "legacy-support
 androidx-recycler-view = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerView" }
 androidx-preference = { group = "androidx.preference", name = "preference", version.ref = "androidxPreference" }
 agp = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlinGradlePlugin" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 hilt-agp = { group = "com.google.dagger", name = "hilt-android-gradle-plugin", version.ref = "hilt" }
