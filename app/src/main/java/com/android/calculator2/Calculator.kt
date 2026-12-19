@@ -78,6 +78,8 @@ import kotlin.math.pow
 import kotlin.math.sqrt
 import kotlin.random.Random
 import androidx.core.text.isDigitsOnly
+import org.json.JSONArray
+import org.json.JSONObject
 
 @AndroidEntryPoint
 class Calculator : AppCompatActivity(), OnTextSizeChangeListener, EvaluateCallback, OnLongClickListener {
@@ -391,11 +393,14 @@ class Calculator : AppCompatActivity(), OnTextSizeChangeListener, EvaluateCallba
             ttsViewModel.speak(spokenText, QueueMode.FLUSH, Random.nextInt().toString())
 
             if (spokenText.isDigitsOnly()) {
-                LearningEventUtil.reportNumberLearningEvent(
-                    numberGson = NumberGson().apply {
-                        value = spokenText.toInt()},
+                LearningEventUtil.reportNumeracyLearningEvent(
+                    numeracySkill = NumeracySkill.NUMBER_IDENTIFICATION,
+                    additionalData = JSONObject().apply {
+                        put("number_values", JSONArray().apply { put(spokenText.toInt()) })
+                    },
                     context = applicationContext,
-                    analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID)
+                    analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
+                )
             }
         }
 
