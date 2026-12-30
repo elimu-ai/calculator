@@ -1,5 +1,5 @@
 [versions]
-elimuContentProvider = "1.4.112"
+elimuContentProvider = "1.5.4"
 appCompat = "1.7.0"
 recyclerView = "1.4.0"
 legacySupportV4 = "1.0.0"
